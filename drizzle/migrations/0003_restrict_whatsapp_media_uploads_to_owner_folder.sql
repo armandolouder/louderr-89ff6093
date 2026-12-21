@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Allow authenticated users to upload media" ON storage.objects;

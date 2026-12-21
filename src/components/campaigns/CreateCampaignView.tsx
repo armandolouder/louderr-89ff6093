@@ -269,10 +269,13 @@ export function CreateCampaignView({ onBack }: CreateCampaignViewProps) {
 
     setIsUploading(true);
     try {
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) throw new Error("Usuário não autenticado");
+
       const fileExt = file.name.split('.').pop();
       const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`;
       const isVideo = file.type.startsWith('video/');
-      const filePath = `${isVideo ? 'videos' : 'images'}/${fileName}`;
+      const filePath = `${user.id}/${isVideo ? 'videos' : 'images'}/${fileName}`;
 
       const { error: uploadError } = await supabase.storage
         .from('whatsapp-media')
